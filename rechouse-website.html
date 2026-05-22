@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rec House — From Obscurity to Influential</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================
+     BRAND TOKENS — REC HOUSE
+  ============================================ */
+  :root {
+    --hero-red:    #ED1D26;
+    --near-black:  #0F090B;
+    --black:       #05080A;
+    --warm-white:  #FEFCF8;
+    --cream:       #F8F4ED;
+    --light-gray:  #C2BFC7;
+    --light-blue:  #82BCEF;
+    --pale-blue:   #E9EFF6;
+    --warm-brown:  #38281B;
+
+    --display: 'Barlow Condensed', sans-serif;
+    --body: 'Barlow', sans-serif;
+
+    --nav-h: 72px;
+  }
+
+  /* ============================================
+     RESET & BASE
+  ============================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--black);
+    color: var(--warm-white);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============================================
+     NAVIGATION
+  ============================================ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: var(--black);
+    border-bottom: 2px solid var(--hero-red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    z-index: 1000;
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+  }
+
+  .nav-logo span {
+    color: var(--hero-red);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light-gray);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--hero-red); }
+
+  .nav-cta {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--hero-red);
+    color: var(--warm-white);
+    padding: 10px 24px;
+    border: 2px solid var(--hero-red);
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-cta:hover {
+    background: transparent;
+    color: var(--hero-red);
+  }
+
+  /* ============================================
+     PAGE SYSTEM
+  ============================================ */
+  .page { display: none; padding-top: var(--nav-h); }
+  .page.active { display: block; }
+
+  /* ============================================
+     SHARED COMPONENTS
+  ============================================ */
+  .section-label {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--light-blue);
+  }
+
+  .red-rule {
+    width: 60px;
+    height: 3px;
+    background: var(--hero-red);
+    margin: 16px 0;
+  }
+
+  .marquee-bar {
+    background: var(--hero-red);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee-track span {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    padding: 0 40px;
+  }
+
+  .marquee-track span.dot {
+    color: var(--light-blue);
+    padding: 0 8px;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--hero-red);
+    color: var(--warm-white);
+    padding: 16px 36px;
+    border: 2px solid var(--hero-red);
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--hero-red);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--warm-white);
+    padding: 16px 36px;
+    border: 2px solid var(--warm-white);
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    background: var(--warm-white);
+    color: var(--black);
+  }
+
+  /* De Stijl structural accent line */
+  .de-stijl-line {
+    position: absolute;
+    background: var(--light-blue);
+  }
+
+  /* ============================================
+     PAGE 1 — HOME
+  ============================================ */
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - var(--nav-h));
+    background: var(--near-black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 80px 64px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* De Stijl vertical accent */
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--hero-red);
+  }
+
+  .hero-pre {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-blue);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .hero-headline {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: var(--pale-blue);
+    margin-bottom: 12px;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--warm-white);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 1.15rem;
+    color: var(--light-gray);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 420px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* De Stijl compositional grid overlay */
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 4px; height: 100%;
+    background: var(--hero-red);
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    top: 40%; left: 0; right: 0;
+    height: 4px;
+    background: var(--light-blue);
+    opacity: 0.4;
+  }
+
+  .hero-statement {
+    padding: 64px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-statement-big {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    line-height: 1.0;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    margin-bottom: 32px;
+  }
+
+  .hero-statement-big .red { color: var(--hero-red); }
+
+  .hero-sword {
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--light-gray);
+    border-left: 3px solid var(--hero-red);
+    padding-left: 20px;
+    line-height: 1.6;
+  }
+
+  /* MISSION SECTION */
+  .mission {
+    background: var(--cream);
+    color: var(--warm-brown);
+    padding: 100px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mission::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--near-black);
+  }
+
+  .mission-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr 2px 1fr;
+    gap: 0;
+  }
+
+  .mission-divider {
+    background: var(--near-black);
+    opacity: 0.15;
+  }
+
+  .mission-col {
+    padding: 0 48px;
+  }
+
+  .mission-col:first-child { padding-left: 0; }
+  .mission-col:last-child { padding-right: 0; }
+
+  .mission-col .section-label { color: var(--hero-red); }
+
+  .mission-col h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.8rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--near-black);
+    margin: 16px 0 16px;
+  }
+
+  .mission-col p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--warm-brown);
+  }
+
+  /* CREDIBILITY TAX SECTION */
+  .credibility-tax {
+    background: var(--near-black);
+    padding: 100px 64px;
+    position: relative;
+  }
+
+  .ct-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ct-inner .section-label { margin-bottom: 24px; display: block; }
+
+  .ct-headline {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    margin-bottom: 32px;
+  }
+
+  .ct-headline .red { color: var(--hero-red); display: block; }
+
+  .ct-body {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--light-gray);
+    max-width: 680px;
+    margin: 0 auto 48px;
+  }
+
+  .ct-body strong { color: var(--warm-white); font-weight: 600; }
+
+  /* WHO WE SERVE */
+  .who-we-serve {
+    background: var(--black);
+    padding: 100px 64px;
+  }
+
+  .wws-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .wws-header {
+    margin-bottom: 64px;
+  }
+
+  .wws-header h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    text-transform: uppercase;
+    color: var(--warm-white);
+    line-height: 1.0;
+  }
+
+  .wws-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--hero-red);
+  }
+
+  .wws-card {
+    background: var(--near-black);
+    padding: 40px 36px;
+  }
+
+  .wws-card .icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .wws-card h4 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: var(--pale-blue);
+    margin-bottom: 12px;
+  }
+
+  .wws-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--light-gray);
+  }
+
+  /* FOOTER TRUTH LINE */
+  .footer-truth {
+    background: var(--black);
+    border-top: 2px solid var(--near-black);
+    padding: 32px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .truth-line {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--light-blue);
+    font-style: italic;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--light-gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ============================================
+     PAGE 2 — ABOUT
+  ============================================ */
+  .about-hero {
+    background: var(--near-black);
+    padding: 100px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-hero-text .section-label { margin-bottom: 20px; }
+
+  .about-hero-text h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    text-transform: uppercase;
+    line-height: 0.92;
+    color: var(--warm-white);
+    margin-bottom: 32px;
+  }
+
+  .about-hero-text h1 span { color: var(--hero-red); display: block; }
+
+  .about-hero-text p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--light-gray);
+    margin-bottom: 20px;
+  }
+
+  .about-photo-box {
+    position: relative;
+  }
+
+  .about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--black);
+    border: 2px solid var(--hero-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-photo-placeholder::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--light-blue);
+  }
+
+  .about-photo-placeholder span {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-gray);
+  }
+
+  /* Photo caption block — De Stijl */
+  .about-caption {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--hero-red);
+    padding: 20px 24px;
+    max-width: 220px;
+  }
+
+  .about-caption p {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    line-height: 1.2;
+  }
+
+  /* ORIGIN ERAS */
+  .origin-eras {
+    background: var(--cream);
+    color: var(--warm-brown);
+    padding: 100px 64px;
+  }
+
+  .eras-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .eras-header {
+    margin-bottom: 64px;
+  }
+
+  .eras-header h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-transform: uppercase;
+    color: var(--near-black);
+    line-height: 1.0;
+  }
+
+  .era {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(56, 40, 27, 0.2);
+  }
+
+  .era:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .era-label {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hero-red);
+    padding-top: 4px;
+  }
+
+  .era-content h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    color: var(--near-black);
+    margin-bottom: 12px;
+  }
+
+  .era-content p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--warm-brown);
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    background: var(--hero-red);
+    padding: 80px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 100%;
+    background: var(--near-black);
+  }
+
+  .manifesto-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .manifesto-inner blockquote {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-transform: uppercase;
+    line-height: 1.0;
+    color: var(--warm-white);
+    margin-bottom: 32px;
+  }
+
+  .manifesto-inner p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(254, 252, 248, 0.85);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* VALUES GRID */
+  .values-grid {
+    background: var(--black);
+    padding: 100px 64px;
+  }
+
+  .vg-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .vg-header {
+    margin-bottom: 56px;
+  }
+
+  .vg-header h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    text-transform: uppercase;
+    color: var(--warm-white);
+  }
+
+  .values-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--near-black);
+  }
+
+  .value-item {
+    background: var(--black);
+    padding: 40px 40px;
+    border-left: 4px solid var(--hero-red);
+  }
+
+  .value-item h4 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: var(--pale-blue);
+    margin-bottom: 10px;
+  }
+
+  .value-item p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--light-gray);
+  }
+
+  /* ============================================
+     PAGE 3 — OFFERS
+  ============================================ */
+  .offers-hero {
+    background: var(--near-black);
+    padding: 100px 64px 80px;
+    text-align: center;
+    position: relative;
+  }
+
+  .offers-hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3rem, 6vw, 6rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--warm-white);
+    margin-bottom: 24px;
+  }
+
+  .offers-hero h1 span { color: var(--hero-red); }
+
+  .offers-hero p {
+    font-size: 1.1rem;
+    color: var(--light-gray);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  /* PACKAGES */
+  .packages {
+    background: var(--black);
+    padding: 100px 64px;
+  }
+
+  .pkg-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--hero-red);
+    margin-bottom: 80px;
+  }
+
+  .pkg-card {
+    background: var(--near-black);
+    padding: 48px 36px;
+    position: relative;
+  }
+
+  .pkg-card.featured {
+    background: var(--black);
+  }
+
+  .pkg-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: var(--hero-red);
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    padding: 8px;
+    color: var(--warm-white);
+  }
+
+  .pkg-card.featured { padding-top: 64px; }
+
+  .pkg-name {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    color: var(--pale-blue);
+    margin-bottom: 8px;
+  }
+
+  .pkg-tagline {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+    font-style: italic;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+
+  .pkg-includes {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .pkg-includes li {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(194, 191, 199, 0.1);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .pkg-includes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--hero-red);
+    font-weight: 700;
+  }
+
+  .pkg-cta {
+    display: block;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px;
+    border: 2px solid var(--hero-red);
+    color: var(--hero-red);
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .pkg-cta:hover, .pkg-card.featured .pkg-cta {
+    background: var(--hero-red);
+    color: var(--warm-white);
+  }
+
+  /* PROCESS */
+  .process {
+    background: var(--cream);
+    color: var(--warm-brown);
+    padding: 100px 64px;
+  }
+
+  .process-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .process-header {
+    margin-bottom: 56px;
+  }
+
+  .process-header h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-transform: uppercase;
+    color: var(--near-black);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .step-num {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--hero-red);
+    opacity: 0.25;
+    margin-bottom: 16px;
+  }
+
+  .step h4 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: var(--near-black);
+    margin-bottom: 10px;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* CUSTOM CTA BANNER */
+  .custom-banner {
+    background: var(--near-black);
+    padding: 80px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .custom-banner h3 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    text-transform: uppercase;
+    color: var(--warm-white);
+    max-width: 600px;
+    line-height: 1.1;
+  }
+
+  .custom-banner h3 span { color: var(--hero-red); }
+
+  /* ============================================
+     PAGE 4 — SOCIAL PROOF
+  ============================================ */
+  .proof-hero {
+    background: var(--near-black);
+    padding: 100px 64px 80px;
+  }
+
+  .proof-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .proof-hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3rem, 6vw, 6.5rem);
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--warm-white);
+    margin-bottom: 32px;
+  }
+
+  .proof-hero h1 em {
+    font-style: normal;
+    color: var(--hero-red);
+    display: block;
+  }
+
+  .proof-hero p {
+    font-size: 1.1rem;
+    color: var(--light-gray);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* FEATURED TRANSFORMATION */
+  .featured-transform {
+    background: var(--hero-red);
+    padding: 80px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ft-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .ft-stat {
+    text-align: center;
+  }
+
+  .ft-number {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 1;
+    color: var(--warm-white);
+  }
+
+  .ft-number-label {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(254, 252, 248, 0.7);
+    margin-bottom: 8px;
+  }
+
+  .ft-arrow {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--near-black);
+    opacity: 0.4;
+    text-align: center;
+    align-self: center;
+  }
+
+  .ft-quote {
+    padding: 40px;
+    background: rgba(5, 8, 10, 0.2);
+  }
+
+  .ft-quote blockquote {
+    font-family: var(--body);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--warm-white);
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .ft-quote cite {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pale-blue);
+    font-style: normal;
+  }
+
+  /* ALL TESTIMONIALS */
+  .all-testimonials {
+    background: var(--black);
+    padding: 100px 64px;
+  }
+
+  .at-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .at-header {
+    margin-bottom: 56px;
+  }
+
+  .at-header h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    text-transform: uppercase;
+    color: var(--warm-white);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--hero-red);
+  }
+
+  .testimonial-card {
+    background: var(--near-black);
+    padding: 40px 32px;
+  }
+
+  .t-stars {
+    color: var(--hero-red);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .t-quote {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--light-gray);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .t-name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--pale-blue);
+  }
+
+  .t-role {
+    font-size: 0.8rem;
+    color: var(--light-gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* BRAND TRANSITION NOTE */
+  .brand-transition {
+    background: var(--near-black);
+    border-left: 4px solid var(--light-blue);
+    margin: 60px 64px;
+    padding: 24px 32px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .brand-transition p {
+    font-size: 0.85rem;
+    color: var(--light-gray);
+    font-style: italic;
+    line-height: 1.65;
+  }
+
+  /* ============================================
+     PAGE 5 — THE GOODS (BLOG)
+  ============================================ */
+  .blog-hero {
+    background: var(--near-black);
+    padding: 100px 64px 80px;
+    position: relative;
+  }
+
+  .blog-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .blog-hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(4rem, 8vw, 8rem);
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--warm-white);
+  }
+
+  .blog-hero h1 span { color: var(--hero-red); }
+
+  .blog-hero-sub {
+    max-width: 340px;
+  }
+
+  .blog-hero-sub p {
+    font-size: 1rem;
+    color: var(--light-gray);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  /* FEATURED POST */
+  .blog-featured {
+    background: var(--black);
+    padding: 64px;
+  }
+
+  .bf-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .bf-image {
+    aspect-ratio: 16/10;
+    background: var(--near-black);
+    border: 2px solid var(--hero-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bf-image span {
+    font-family: var(--display);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-gray);
+  }
+
+  .bf-content .section-label { margin-bottom: 16px; }
+
+  .bf-content h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    text-transform: uppercase;
+    line-height: 1.0;
+    color: var(--warm-white);
+    margin-bottom: 16px;
+  }
+
+  .bf-content p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--light-gray);
+    margin-bottom: 28px;
+  }
+
+  /* BLOG GRID */
+  .blog-grid-section {
+    background: var(--near-black);
+    padding: 80px 64px;
+  }
+
+  .bg-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .bg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  .bg-header h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: var(--warm-white);
+  }
+
+  .blog-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--hero-red);
+  }
+
+  .blog-card {
+    background: var(--black);
+    padding: 36px 28px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .blog-card:hover { background: var(--near-black); }
+
+  .blog-card-tag {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hero-red);
+    margin-bottom: 14px;
+  }
+
+  .blog-card h4 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .blog-card p {
+    font-size: 0.85rem;
+    color: var(--light-gray);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .blog-card-read {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hero-red);
+  }
+
+  /* CTA BAND */
+  .cta-band {
+    background: var(--near-black);
+    border-top: 6px solid var(--hero-red);
+    border-bottom: 6px solid var(--hero-red);
+    padding: 80px 64px;
+    text-align: center;
+  }
+
+  .cta-band h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+    line-height: 0.95;
+    color: var(--warm-white);
+    margin-bottom: 24px;
+  }
+
+  .cta-band h2 span { color: var(--hero-red); }
+
+  .cta-band p {
+    font-size: 1.05rem;
+    color: var(--light-gray);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  /* ============================================
+     SCROLL REVEAL
+  ============================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav">
+  <div class="nav-logo">Rec<span>House</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('offers')">Offers</a></li>
+    <li><a href="#" onclick="showPage('proof')">Social Proof</a></li>
+    <li><a href="#" onclick="showPage('blog')">The Goods</a></li>
+  </ul>
+  <button class="nav-cta">Book a Discovery Call</button>
+</nav>
+
+
+<!-- ============================================================
+     PAGE 1 — HOME
+============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-pre">Video podcasters — ready for a real credibility upgrade?</p>
+      <h1 class="hero-headline">
+        You were never<br>
+        <em>invisible.</em>
+        You were<br>undiscovered.
+      </h1>
+      <p class="hero-sub">Rec House gives your voice the production that finally matches your conviction. Go ahead. Grab the mic.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary">Book a Discovery Call</button>
+        <button class="btn-ghost">See Our Work</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-statement">
+        <h2 class="hero-statement-big">
+          From<br>
+          <span class="red">Obscurity</span><br>
+          to<br>
+          Influential.
+        </h2>
+        <p class="hero-sword">They're going to bet against you.<br>We built Rec House to prove them wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>The mic was always ours</span><span class="dot">◆</span>
+      <span>Grab the mic</span><span class="dot">◆</span>
+      <span>We are Rec House</span><span class="dot">◆</span>
+      <span>From Obscurity to Influential</span><span class="dot">◆</span>
+      <span>The mic was always ours</span><span class="dot">◆</span>
+      <span>Grab the mic</span><span class="dot">◆</span>
+      <span>We are Rec House</span><span class="dot">◆</span>
+      <span>From Obscurity to Influential</span><span class="dot">◆</span>
+      <span>The mic was always ours</span><span class="dot">◆</span>
+      <span>Grab the mic</span><span class="dot">◆</span>
+      <span>We are Rec House</span><span class="dot">◆</span>
+      <span>From Obscurity to Influential</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <div class="mission-grid">
+      <div class="mission-col reveal">
+        <span class="section-label">The Problem</span>
+        <div class="red-rule"></div>
+        <h3>Real voices lose to loud voices with vanity credibility.</h3>
+        <p>The credibility tax is real. Production quality signals authority before you've said a word — and that gap disproportionately affects people of color, activists, and entrepreneurs with missions to build.</p>
+      </div>
+      <div class="mission-divider"></div>
+      <div class="mission-col reveal">
+        <span class="section-label">The Fix</span>
+        <div class="red-rule"></div>
+        <h3>Rec House closes the gap between obscurity and influential.</h3>
+        <p>Full video and audio production, YouTube strategy, effortless process, and omni-channel distribution — built around your schedule and your mission. The kind of production that makes the algorithm notice and turns listeners into fans.</p>
+      </div>
+      <div class="mission-divider"></div>
+      <div class="mission-col reveal">
+        <span class="section-label">The Promise</span>
+        <div class="red-rule"></div>
+        <h3>You show up with your voice. We make sure the world can't ignore it.</h3>
+        <p>Over a decade of broadcast-level production experience, now built at a human scale for the voices that have been waiting the longest to be heard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIBILITY TAX -->
+  <section class="credibility-tax">
+    <div class="ct-inner">
+      <span class="section-label">The Enemy Has a Name</span>
+      <h2 class="ct-headline">
+        The Credibility
+        <span class="red">Tax.</span>
+      </h2>
+      <p class="ct-body">
+        It's the unspoken rule that says your voice only counts if it <strong>sounds expensive.</strong> It disproportionately affects people of color, people with movements to build, stories to tell, and businesses to grow. The production quality that signals authority to the algorithm and the listener — that gap — is <strong>not out of your reach.</strong>
+      </p>
+      <p class="ct-body" style="margin-top: -24px;">
+        Most production teams won't build it at a human scale. <strong>Rec House was built specifically to end the tax.</strong>
+      </p>
+      <button class="btn-primary">Book a Discovery Call</button>
+    </div>
+  </section>
+
+  <!-- WHO WE SERVE -->
+  <section class="who-we-serve">
+    <div class="wws-inner">
+      <div class="wws-header reveal">
+        <span class="section-label">Who Rec House Is For</span>
+        <div class="red-rule"></div>
+        <h2>Built for the voices<br>that deserve to be<br>heard most.</h2>
+      </div>
+      <div class="wws-grid">
+        <div class="wws-card reveal">
+          <div class="icon">🎙️</div>
+          <h4>The Activist Podcaster</h4>
+          <p>Your message is decades overdue. You've been doing the work — now the production quality needs to match your conviction. Your cause deserves broadcast-level authority.</p>
+        </div>
+        <div class="wws-card reveal">
+          <div class="icon">🎭</div>
+          <h4>The Creative Storyteller</h4>
+          <p>The comedian. The documentarian. The host with the childhood stories that make people cry-laugh. You have the material. We give you the visual platform it deserves.</p>
+        </div>
+        <div class="wws-card reveal">
+          <div class="icon">🚀</div>
+          <h4>The Minority Entrepreneur</h4>
+          <p>Your podcast is a growth engine for your business — when customers can actually find you. We build the production infrastructure that turns listeners into obsessed buyers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Grab the<br><span>mic.</span></h2>
+    <p>You were never invisible. You were undiscovered. That's the only thing standing between you and the audience that's been waiting for you.</p>
+    <button class="btn-primary">Book a Discovery Call</button>
+  </section>
+
+  <footer class="footer-truth">
+    <span class="truth-line">The mic was always ours.</span>
+    <span class="footer-copy">© Rec House · rechouse.com</span>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ============================================================
+     PAGE 2 — ABOUT
+============================================================ -->
+<div class="page" id="page-about">
+
+  <section class="about-hero">
+    <div class="about-hero-inner">
+      <div class="about-hero-text">
+        <span class="section-label">The Founder</span>
+        <h1>
+          Caroline.<br>
+          <span>Built Different.</span>
+        </h1>
+        <p>Persian immigrant father. Southern mother. Eight years in professional production — rising to second in command, matching NBC News Nashville quality standards. She watched brilliant minority voices get dismissed because of lower production quality. So she built Rec House to correct it.</p>
+        <p>Rec House is not a rebrand. It's an evolution — from freelance production to a full creative agency with community at its center, for minority voices who are now brave enough to share their stories.</p>
+      </div>
+      <div class="about-photo-box">
+        <div class="about-photo-placeholder">
+          <span>Founder Photo</span>
+        </div>
+        <div class="about-caption">
+          <p>Caroline<br>Founder,<br>Rec House</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="origin-eras">
+    <div class="eras-inner">
+      <div class="eras-header">
+        <span class="section-label" style="color: var(--hero-red);">The Origin</span>
+        <div class="red-rule"></div>
+        <h2>Three eras.<br>One mission.</h2>
+      </div>
+
+      <div class="era reveal">
+        <div class="era-label">Era 01<br>Discovery</div>
+        <div class="era-content">
+          <h3>Where the fire started.</h3>
+          <p>Film student. UGA. Changed her major from music when she found the medium that could hold everything — image, sound, story, culture. Her final film placed second. She never forgot the gap between what brilliant voices deserved and what limited production gave them.</p>
+        </div>
+      </div>
+
+      <div class="era reveal">
+        <div class="era-label">Era 02<br>Growth</div>
+        <div class="era-content">
+          <h3>Eight years watching the tax get collected.</h3>
+          <p>Rising to second in command in professional video production. Working at NBC News Nashville quality standards. Producing for seven years. Directing video since 2014. And watching — over and over — as brilliant minority voices lost credibility battles they never should have been fighting.</p>
+        </div>
+      </div>
+
+      <div class="era reveal">
+        <div class="era-label">Era 03<br>Rebellious</div>
+        <div class="era-content">
+          <h3>From Orange & Teal to Rec House.</h3>
+          <p>What started as freelance production became something bigger — a full creative agency with a community-building mission, rooted in Dallas and extending digitally around the world. Rec House exists to be for minority voices what Hello Sunshine is for women's stories: a platform, a champion, and proof that the credibility tax ends here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="manifesto-inner">
+      <blockquote>
+        "They're going to bet against you. We built Rec House to prove them wrong."
+      </blockquote>
+      <p>The credibility tax is a structural injustice dressed up as a production problem. Rec House doesn't just fix the production — we dismantle the assumption that your voice is worth less because your budget is smaller. You show up with your voice. We make sure the world can't ignore it.</p>
+    </div>
+  </section>
+
+  <section class="values-grid">
+    <div class="vg-inner">
+      <div class="vg-header reveal">
+        <span class="section-label">What We Stand For</span>
+        <div class="red-rule"></div>
+        <h2>The values that<br>run the house.</h2>
+      </div>
+      <div class="values-list">
+        <div class="value-item reveal">
+          <h4>Credibility Is a Right, Not a Privilege</h4>
+          <p>Production quality that signals authority should never be gatekept by budget. We build broadcast-level standards at a human scale for the voices that have been waiting longest.</p>
+        </div>
+        <div class="value-item reveal">
+          <h4>Community Over Vanity Metrics</h4>
+          <p>We're not chasing subscribers for their own sake. We're building real audiences — people who find you, stay, and spread the word because your message actually reached them.</p>
+        </div>
+        <div class="value-item reveal">
+          <h4>The Mission Is the Medium</h4>
+          <p>Every production decision — visual language, audio quality, distribution strategy — serves the story you're trying to tell and the community you're trying to build.</p>
+        </div>
+        <div class="value-item reveal">
+          <h4>Effortless Process, Uncompromising Quality</h4>
+          <p>Your energy belongs on your mission. Our production infrastructure is designed around your schedule and your life — not the other way around.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Ready to grab<br><span>the mic?</span></h2>
+    <p>You've been undiscovered long enough. Let's close the gap between the voice you have and the audience it deserves.</p>
+    <button class="btn-primary">Book a Discovery Call</button>
+  </section>
+
+  <footer class="footer-truth">
+    <span class="truth-line">The mic was always ours.</span>
+    <span class="footer-copy">© Rec House · rechouse.com</span>
+  </footer>
+
+</div><!-- /page-about -->
+
+
+<!-- ============================================================
+     PAGE 3 — OFFERS
+============================================================ -->
+<div class="page" id="page-offers">
+
+  <section class="offers-hero">
+    <span class="section-label">What We Build Together</span>
+    <h1>Production that<br><span>signals authority</span><br>before you've<br>said a word.</h1>
+    <p>You show up with your voice. We handle the infrastructure — full video and audio, YouTube strategy, effortless process, omni-channel distribution. Built around your mission.</p>
+    <button class="btn-primary">Book a Discovery Call</button>
+  </section>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>Full Video & Audio</span><span class="dot">◆</span>
+      <span>YouTube Strategy</span><span class="dot">◆</span>
+      <span>Effortless Process</span><span class="dot">◆</span>
+      <span>Omni-Channel Distribution</span><span class="dot">◆</span>
+      <span>Visual Storytelling</span><span class="dot">◆</span>
+      <span>Full Video & Audio</span><span class="dot">◆</span>
+      <span>YouTube Strategy</span><span class="dot">◆</span>
+      <span>Effortless Process</span><span class="dot">◆</span>
+      <span>Omni-Channel Distribution</span><span class="dot">◆</span>
+      <span>Visual Storytelling</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <section class="packages">
+    <div class="pkg-inner">
+      <div style="margin-bottom: 48px;" class="reveal">
+        <span class="section-label">Production Packages</span>
+        <div class="red-rule"></div>
+        <h2 style="font-family: var(--display); font-weight: 900; font-size: clamp(2rem, 3.5vw, 3rem); text-transform: uppercase; color: var(--warm-white); line-height: 1.0;">Choose your<br>infrastructure.</h2>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card reveal">
+          <div class="pkg-name">The Foundation</div>
+          <div class="pkg-tagline">For the voice that's ready to be undiscovered no more. Audio-first, professionally produced, distributed everywhere that matters.</div>
+          <ul class="pkg-includes">
+            <li>Professional audio recording & editing</li>
+            <li>Episode-level production management</li>
+            <li>Show notes & transcript</li>
+            <li>Distribution to all major platforms</li>
+            <li>Monthly performance review</li>
+          </ul>
+          <a class="pkg-cta">Book a Discovery Call</a>
+        </div>
+        <div class="pkg-card featured reveal">
+          <div class="pkg-name">The Signal</div>
+          <div class="pkg-tagline">Full video and audio. The broadcast-quality production that signals authority before you've said a word — and turns YouTube into your growth engine.</div>
+          <ul class="pkg-includes">
+            <li>Everything in The Foundation</li>
+            <li>Full video production & editing</li>
+            <li>YouTube strategy & optimization</li>
+            <li>Visual identity for your show</li>
+            <li>Short-form content cuts (Reels/Shorts)</li>
+            <li>Omni-channel distribution</li>
+          </ul>
+          <a class="pkg-cta">Book a Discovery Call</a>
+        </div>
+        <div class="pkg-card reveal">
+          <div class="pkg-name">The Movement</div>
+          <div class="pkg-tagline">For the voice that's building something bigger than a podcast. Full production infrastructure plus community strategy for the Dallas-to-digital reach.</div>
+          <ul class="pkg-includes">
+            <li>Everything in The Signal</li>
+            <li>Community strategy & engagement</li>
+            <li>Brand partnership support</li>
+            <li>Live event & recording production</li>
+            <li>Sponsorship deck development</li>
+            <li>Quarterly brand evolution session</li>
+          </ul>
+          <a class="pkg-cta">Book a Discovery Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="process-inner">
+      <div class="process-header reveal">
+        <span class="section-label" style="color: var(--hero-red);">How It Works</span>
+        <div class="red-rule"></div>
+        <h2>Three steps.<br>Zero overwhelm.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h4>Book Your Discovery Call</h4>
+          <p>Tell us your vision, your mission, and who you're trying to reach. We'll find the right production infrastructure for where you are and where you're going.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h4>Strategy Session</h4>
+          <p>We refine your message and visual language together. This is where your voice gets its visual counterpart — the production identity that signals authority.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h4>Go. And Don't Stop.</h4>
+          <p>You show up. We make sure the world can't ignore it. Your energy stays on your mission. Our infrastructure handles the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="custom-banner reveal">
+    <h3>Not sure which package fits your<br><span>mission yet?</span></h3>
+    <button class="btn-primary">Let's talk — no pressure.</button>
+  </div>
+
+  <footer class="footer-truth">
+    <span class="truth-line">The mic was always ours.</span>
+    <span class="footer-copy">© Rec House · rechouse.com</span>
+  </footer>
+
+</div><!-- /page-offers -->
+
+
+<!-- ============================================================
+     PAGE 4 — SOCIAL PROOF / CASE STUDIES / COMMUNITY
+============================================================ -->
+<div class="page" id="page-proof">
+
+  <section class="proof-hero">
+    <div class="proof-hero-inner">
+      <span class="section-label">The Proof</span>
+      <h1>
+        You become<br>impossible<br>
+        <em>to ignore.</em>
+      </h1>
+      <p>Not luck. Not going viral. Real voices, given the production quality they always deserved — finding the audiences that were always theirs.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED TRANSFORMATION — JODIE -->
+  <section class="featured-transform">
+    <div class="ft-inner">
+      <div>
+        <div class="ft-number-label">Starting Point</div>
+        <div class="ft-number">56</div>
+        <div class="ft-number-label" style="margin-top: 12px; color: rgba(254,252,248,0.5);">YouTube Subscribers</div>
+      </div>
+      <div class="ft-arrow">→</div>
+      <div>
+        <div class="ft-number-label">After 2 Years with Rec House</div>
+        <div class="ft-number">1,250</div>
+        <div class="ft-number-label" style="margin-top: 12px; color: rgba(254,252,248,0.5);">YouTube Subscribers</div>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 56px auto 0;">
+      <div class="ft-quote">
+        <blockquote>"She was professional, easy to work with, and brought incredible vision to the project. The final videos exceeded my expectations in every way."</blockquote>
+        <cite>Jodie Niznik — Host, So Much More Scripture Meditation Podcast</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL TESTIMONIALS -->
+  <section class="all-testimonials">
+    <div class="at-inner">
+      <div class="at-header reveal">
+        <span class="section-label">What Clients Say</span>
+        <div class="red-rule"></div>
+        <h2>Real voices.<br>Real results.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="t-stars">★★★★★★</div>
+          <p class="t-quote">"Caroline cares deeply about understanding me, my project, and the mission that drives the work I do. Orange and Teal elevated every aspect of my work. Six out of five stars."</p>
+          <div class="t-name">Justin K. Hughes, MA, LPC</div>
+          <div class="t-role">Owner, Dallas Counseling PLLC</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">"Working with Caroline was such a pleasure. Her care for both our church and the people involved in the project was apparent at every step. I'm confident our year-end giving campaign was significantly more effective because of the video she created."</p>
+          <div class="t-name">Jennifer Durrett</div>
+          <div class="t-role">Generosity Director, Irving Bible Church</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">"She brought incredible vision to the project. The final videos exceeded my expectations in every way. I highly recommend Caroline for anyone looking to create high-quality, impactful video."</p>
+          <div class="t-name">Jodie Niznik</div>
+          <div class="t-role">Host, So Much More Scripture Meditation Podcast</div>
+        </div>
+      </div>
+
+      <div class="brand-transition">
+        <p>These testimonials were built under the Orange and Teal Productions name — the creative predecessor to Rec House. Same founder, same mission, same uncompromising production standards. Different chapter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section style="background: var(--near-black); padding: 100px 64px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="reveal" style="margin-bottom: 56px;">
+        <span class="section-label">The Community</span>
+        <div class="red-rule"></div>
+        <h2 style="font-family: var(--display); font-weight: 900; font-size: clamp(2rem, 4vw, 3.5rem); text-transform: uppercase; color: var(--warm-white); line-height: 1.0;">Dallas rooted.<br>Digitally borderless.</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+        <div class="reveal">
+          <p style="font-size: 1.05rem; line-height: 1.75; color: var(--light-gray); margin-bottom: 20px;">Rec House was built in Dallas with the same ethos that built Hello Sunshine — championing specific voices that the industry has historically underestimated. We're not just a production agency. We're building a community of minority podcasters, activists, and entrepreneurs who are done being undiscovered.</p>
+          <p style="font-size: 1.05rem; line-height: 1.75; color: var(--light-gray);">Local roots. Digital reach. The credibility tax ends here.</p>
+        </div>
+        <div class="reveal" style="background: var(--black); border: 2px solid var(--hero-red); padding: 48px 40px;">
+          <div class="section-label" style="margin-bottom: 20px;">Community Is Coming</div>
+          <h3 style="font-family: var(--display); font-weight: 900; font-size: 2rem; text-transform: uppercase; color: var(--warm-white); margin-bottom: 16px; line-height: 1.1;">Be first in the<br>house.</h3>
+          <p style="font-size: 0.9rem; color: var(--light-gray); line-height: 1.65; margin-bottom: 28px;">Join the waitlist for the Rec House community — resources, connection, and production support for minority voices building their platforms in Dallas and beyond.</p>
+          <button class="btn-primary" style="width: 100%; text-align: center;">Join the Waitlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Your audience<br>is <span>waiting.</span></h2>
+    <p>The community that was always yours is out there. The people your message was built for — they're looking. Let's make sure they find you.</p>
+    <button class="btn-primary">Book a Discovery Call</button>
+  </section>
+
+  <footer class="footer-truth">
+    <span class="truth-line">The mic was always ours.</span>
+    <span class="footer-copy">© Rec House · rechouse.com</span>
+  </footer>
+
+</div><!-- /page-proof -->
+
+
+<!-- ============================================================
+     PAGE 5 — THE GOODS (BLOG)
+============================================================ -->
+<div class="page" id="page-blog">
+
+  <section class="blog-hero">
+    <div class="blog-hero-inner">
+      <h1>The<br><span>Goods.</span></h1>
+      <div class="blog-hero-sub">
+        <p>Real talk about production, platform-building, and what it actually takes to go from undiscovered to impossible to ignore.</p>
+        <span class="section-label">No fluff. No vanity content. Just the goods.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED POST -->
+  <section class="blog-featured">
+    <div class="bf-inner">
+      <div class="bf-image">
+        <span>Featured Post Image</span>
+      </div>
+      <div class="bf-content">
+        <span class="section-label">Featured</span>
+        <h2>The credibility tax: why your podcast isn't getting the audience it deserves — and what to do about it.</h2>
+        <p>You've been podcasting with passion and purpose. The content is real. The mission is clear. But the numbers aren't moving. Here's what's actually happening — and why the gap isn't about talent.</p>
+        <button class="btn-primary">Read the Full Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG GRID -->
+  <section class="blog-grid-section">
+    <div class="bg-inner">
+      <div class="bg-header">
+        <h2>Recent Posts</h2>
+        <span class="section-label">All The Goods</span>
+      </div>
+      <div class="blog-cards">
+        <div class="blog-card reveal">
+          <div class="blog-card-tag">Production Strategy</div>
+          <h4>What NBC-level production quality actually looks like — and how to get it.</h4>
+          <p>The difference between broadcast-quality and everyone else isn't budget. It's knowing exactly where the gaps are and how to close them.</p>
+          <span class="blog-card-read">Read More →</span>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-tag">YouTube Strategy</div>
+          <h4>56 to 1,250: the YouTube growth framework behind Jodie's story.</h4>
+          <p>It wasn't an algorithm hack. It wasn't a viral moment. Here's the production-first approach that built a real, loyal audience from the ground up.</p>
+          <span class="blog-card-read">Read More →</span>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-tag">For Minority Voices</div>
+          <h4>Why the podcasting space keeps betting against you — and how to make them regret it.</h4>
+          <p>The structural dynamics that keep brilliant minority voices undiscovered, and the production moves that flip the credibility equation.</p>
+          <span class="blog-card-read">Read More →</span>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-tag">Brand & Identity</div>
+          <h4>Your podcast is a platform. Are you treating it like one?</h4>
+          <p>The difference between a podcast and a platform is strategy. Here's how to think about your show the way Reese Witherspoon thinks about Hello Sunshine.</p>
+          <span class="blog-card-read">Read More →</span>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-tag">Community Building</div>
+          <h4>Dallas to everywhere: building a local movement that scales digitally.</h4>
+          <p>The Rec House community model — how geographic roots and digital reach can work together to amplify minority voices beyond any single market.</p>
+          <span class="blog-card-read">Read More →</span>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-tag">Process & Production</div>
+          <h4>The effortless process: how great production doesn't have to take over your life.</h4>
+          <p>Your energy belongs on your mission. Here's how Rec House's production infrastructure is built to get out of your way — not add to your load.</p>
+          <span class="blog-card-read">Read More →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Ready to stop<br>being <span>undiscovered?</span></h2>
+    <p>Everything you just read is the philosophy. The Discovery Call is where we make it real — for your voice, your mission, your audience.</p>
+    <button class="btn-primary">Book a Discovery Call</button>
+  </section>
+
+  <footer class="footer-truth">
+    <span class="truth-line">The mic was always ours.</span>
+    <span class="footer-copy">© Rec House · rechouse.com</span>
+  </footer>
+
+</div><!-- /page-blog -->
+
+
+<script>
+  // Page Navigation
+  const navMap = {
+    home: 'page-home',
+    about: 'page-about',
+    offers: 'page-offers',
+    proof: 'page-proof',
+    blog: 'page-blog'
+  };
+
+  function showPage(key) {
+    Object.values(navMap).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    });
+    const target = document.getElementById(navMap[key]);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      initReveal();
+    }
+  }
+
+  // Scroll reveal
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(el => {
+      el.classList.remove('visible');
+      observer.observe(el);
+    });
+  }
+
+  // Initialize on load
+  document.addEventListener('DOMContentLoaded', () => {
+    initReveal();
+    // Trigger visible for above-fold reveals
+    setTimeout(() => {
+      document.querySelectorAll('#page-home .reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 120);
+      });
+    }, 300);
+  });
+</script>
+
+</body>
+</html>
